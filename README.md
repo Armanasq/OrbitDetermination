@@ -26,3 +26,23 @@ Run `addpath('tests'); test_propagation` from the repository root. The automated
 The implementation uses a two-body point-mass gravitational model. It does not model perturbations, atmospheric drag, manoeuvres, orbit determination from tracking observations, or uncertainty. Classical element conversion is singular for circular or equatorial orbits; the demonstration uses a non-singular bound orbit. The universal-variable solver's convergence handling remains historical code. Do not treat this example as flight-validated software.
 
 The source retains the original author and reference attributions, including Howard D. Curtis's orbital mechanics conventions and the attribution in coe_from_rv.m. See [LICENSE](LICENSE).
+
+## Author and maintainer
+
+**Arman Asgharpoor Golroudbari**
+
+[ORCID](https://orcid.org/0000-0001-6271-4533) · [Google Scholar](https://scholar.google.com/citations?user=IlAgF9UAAAAJ) · [Academic website](https://armanasq.github.io/) · [GitHub](https://github.com/Armanasq) · [Academic email](mailto:A.Asgharpoor@ut.ac.ir)
+
+## Citation
+
+Cite this repository for the MATLAB implementation and visualization. Retain the source attributions in the original functions and cite the underlying orbital-mechanics references when using their algorithms. Machine-readable citation metadata: [CITATION.cff](CITATION.cff).
+
+```bibtex
+@software{asgharpoor2026orbitdetermination,
+  author = {Asgharpoor Golroudbari, Arman},
+  title = {{OrbitDetermination: Two-Body Orbit Propagation in MATLAB}},
+  year = {2026},
+  url = {https://github.com/Armanasq/OrbitDetermination},
+  note = {Computer software; specify the revision used}
+}
+```
