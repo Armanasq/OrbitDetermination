@@ -21,7 +21,7 @@ The specific angular momentum is h = |r × v|, and the elliptic semi-major axis 
 
 ## Verification
 
-Run `addpath('tests'); test_propagation` from the repository root. The test compares a circular orbit against an analytical quarter-period state, checks time reversibility and conservation of specific orbital energy and angular momentum for the demonstration orbit.
+Run `addpath('tests'); test_propagation` from the repository root. The automated numerical check uses GNU Octave; MATLAB-specific plotting is verified separately. The test compares a circular orbit against an analytical quarter-period state, checks time reversibility and conservation of specific orbital energy and angular momentum for the demonstration orbit.
 
 The implementation uses a two-body point-mass gravitational model. It does not model perturbations, atmospheric drag, manoeuvres, orbit determination from tracking observations, or uncertainty. Classical element conversion is singular for circular or equatorial orbits; the demonstration uses a non-singular bound orbit. The universal-variable solver's convergence handling remains historical code. Do not treat this example as flight-validated software.
 

@@ -1,0 +1,23 @@
+name: Orbital mechanics numerical checks
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  propagate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install GNU Octave
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends octave
+      - name: Verify two-body propagation invariants
+        run: octave --no-gui --quiet --eval "addpath('tests'); test_propagation"
