@@ -68,9 +68,22 @@ The simulation also provides information such as the apogee and perigee of the s
 
 The visual representation includes an illustration of the Earth's surface, the satellite's orbit trajectory, and key orbital parameters.
 
-## Contact
+## Author and maintainer
 
-For any questions, feedback, or suggestions regarding this code, please contact:
+**Arman Asgharpoor Golroudbari**
 
-**Author:** A. Asgharpoor  
-**Email:** A.Asgharpoor@ut.ac.ir
+[ORCID](https://orcid.org/0000-0001-6271-4533) · [Google Scholar](https://scholar.google.com/citations?user=IlAgF9UAAAAJ) · [Academic website](https://armanasq.github.io/) · [GitHub](https://github.com/Armanasq) · [Academic email](mailto:A.Asgharpoor@ut.ac.ir)
+
+## Citation
+
+Cite this repository for the MATLAB implementation and visualization. Retain the source attributions in the original functions and cite the underlying orbital-mechanics references when using their algorithms. Machine-readable citation metadata: [CITATION.cff](CITATION.cff).
+
+```bibtex
+@software{asgharpoor2026orbitdetermination,
+  author = {Asgharpoor Golroudbari, Arman},
+  title = {{OrbitDetermination: Two-Body Orbit Propagation in MATLAB}},
+  year = {2026},
+  url = {https://github.com/Armanasq/OrbitDetermination},
+  note = {Computer software; specify the revision used}
+}
+```
