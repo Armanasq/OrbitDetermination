@@ -1,76 +1,28 @@
-# Orbital Mechanics Simulation README
+# Two-body orbit propagation
 
-## Introduction
+MATLAB examples for propagating a spacecraft state under central gravity, deriving classical orbital elements and visualizing an elliptic orbit in Earth-centered inertial coordinates.
 
-This repository contains MATLAB code designed to simulate the orbital motion of a satellite around Earth. The simulation employs Keplerian orbital elements to calculate the satellite's position and velocity vectors over time. The primary objective of this code is to provide a visual representation and analysis of the satellite's trajectory in Earth-Centered Inertial (ECI) coordinates.
+## Run
 
-## Table of Contents
+Clone the repository, open its root in MATLAB and run `Main`. The demonstration initializes Earth's gravitational parameter to 398600 km³/s², position to [1600, 5310, 3800] km, velocity to [-7.35, 0.46, 2.47] km/s, and propagates the state for 3200 s. The plot uses kilometres throughout. The corrected demonstration does not require the Symbolic Math Toolbox.
 
-1. [Installation](#installation)
-2. [Usage](#usage)
-3. [Code Overview](#code-overview)
-    - [Orbital Elements Calculation](#orbital-elements-calculation)
-    - [Orbit Visualization](#orbit-visualization)
-    - [Coordinate Transformations](#coordinate-transformations)
-4. [Formulas Used](#formulas-used)
-5. [Additional Information](#additional-information)
-6. [Contact](#contact)
+## Numerical structure
 
-## Installation
+| Source | Responsibility |
+|---|---|
+| [rv_from_r0v0.m](rv_from_r0v0.m) | Universal-variable propagation of Cartesian position and velocity |
+| [kepler_U.m](kepler_U.m) | Newton iteration for the universal Kepler equation |
+| [stumpC.m](stumpC.m), [stumpS.m](stumpS.m) | Stumpff functions |
+| [f_and_g.m](f_and_g.m), [fDot_and_gDot.m](fDot_and_gDot.m) | Lagrange coefficients and their time derivatives |
+| [coe_from_rv.m](coe_from_rv.m) | Classical orbital elements; angles in degrees |
+| [Main.m](Main.m) | Elliptic orbit reconstruction and visualization |
 
-1. Download and install MATLAB on your system.
-2. Clone this repository to your local machine using the following command:
+The specific angular momentum is h = |r × v|, and the elliptic semi-major axis is a = h² / (μ(1 − e²)). The eccentric anomaly is obtained with atan2 of sqrt(1 − e²) sin(ν) and e + cos(ν), preserving the quadrant of the true anomaly ν. Perifocal positions are rotated into ECI using the node, inclination and argument-of-perigee angles.
 
-   ```bash
-   git clone https://github.com/your-username/orbital-mechanics-simulation.git
-   ```
+## Verification
 
-## Usage
+Run `addpath('tests'); test_propagation` from the repository root. The test compares a circular orbit against an analytical quarter-period state, checks time reversibility and conservation of specific orbital energy and angular momentum for the demonstration orbit.
 
-1. Open MATLAB and navigate to the cloned repository.
-2. Run the `main.m` script to execute the simulation.
-3. Examine the generated plots to visualize the satellite's orbit.
+The implementation uses a two-body point-mass gravitational model. It does not model perturbations, atmospheric drag, manoeuvres, orbit determination from tracking observations, or uncertainty. Classical element conversion is singular for circular or equatorial orbits; the demonstration uses a non-singular bound orbit. The universal-variable solver's convergence handling remains historical code. Do not treat this example as flight-validated software.
 
-## Code Overview
-
-### Orbital Elements Calculation
-
-The initial conditions of the satellite, such as position and velocity, are defined in Cartesian coordinates. These values are then converted into classical orbital elements using the `rv_from_r0v0` and `coe_from_rv` functions.
-
-### Orbit Visualization
-
-The satellite's orbit is visualized using MATLAB's plotting capabilities. The script generates a 3D plot of the satellite's trajectory in ECI coordinates, overlaid on a sphere representing Earth.
-
-### Coordinate Transformations
-
-Coordinate transformations are applied to convert the satellite's position from perifocal coordinates to ECI coordinates. The matrices \( R_{z_{\Omega}} \), \( R_{x_i} \), and \( R_{z_{\omega}} \) are used for these transformations.
-
-## Formulas Used
-
-1. **Orbital Elements Calculation:**
-    - Semi-Major Axis: ![Semi-Major Axis Formula](https://latex.codecogs.com/png.latex?\bg_white%20\dpi{250}a=\frac{h^2}{\mu(1-e^2)})
-
-    - Eccentric Anomaly: ![Eccentric Anomaly Formula](https://latex.codecogs.com/png.latex?\bg_white%20\dpi{250}\tan\left(\frac{\theta}{2}\right)%20\sqrt{\frac{1-%20e}{1+e}}\tan\left(\frac{E}{2}\right))
-    
-
-2. **Eccentric Anomaly Iteration:**
-    - Newton's Method: ![Newton's Method Formula](https://latex.codecogs.com/png.latex?\bg_white%20\dpi{250}E=E-\frac{E-e\sin(E)-M}{1-e\cos(E)})
-
-3. **Orbit Positions Calculation:**
-    - Perifocal Coordinates: ![Perifocal Coordinates Formula](https://latex.codecogs.com/png.latex?\bg_white%20\dpi{250}p=a(\cos(E)-e),\quad(q=a\sqrt{1-e^2}\sin(E)))
-
-4. **Coordinate Transformations:**
-    - ![Coordinate Transformations Formula](https://latex.codecogs.com/png.latex?\bg_white%20\dpi{250}r_{ECI}=R_{z_{\Omega}}^{-1}\cdot%20R_{x_i}^{-1}\cdot%20R_{z_{\omega}}^{-1}\cdot%20r_{pq})
-
-## Additional Information
-
-The simulation also provides information such as the apogee and perigee of the satellite's orbit, as well as its final position and velocity vectors. Eccentricity, inclination, and other orbital elements are calculated and displayed.
-
-The visual representation includes an illustration of the Earth's surface, the satellite's orbit trajectory, and key orbital parameters.
-
-## Contact
-
-For any questions, feedback, or suggestions regarding this code, please contact:
-
-**Author:** A. Asgharpoor  
-**Email:** A.Asgharpoor@ut.ac.ir
+The source retains the original author and reference attributions, including Howard D. Curtis's orbital mechanics conventions and the attribution in coe_from_rv.m. See [LICENSE](LICENSE).

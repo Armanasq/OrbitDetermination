@@ -2,7 +2,6 @@ clc
 clear all
 close all
 
-syms E
 
 global mu
 mu = 398600;
@@ -38,9 +37,11 @@ fprintf('\n Final velocity :')
 fprintf('\n v = %g Km/s',v)
 fprintf('\n')
 
-a=h^2/ mu*(1-e^2);
-eq = E == atan(sqrt( 1-e / 1+e ) * tand(theta/2)) /2;
-E= vpasolve(eq);
+if e >= 1
+    error('The plotting routine requires a bound elliptic orbit.');
+end
+a = h^2/(mu*(1-e^2));
+E = atan2(sqrt(1-e^2)*sind(theta), e+cosd(theta));
 M = E - e*sin(E);
 n = sqrt(mu/a^3);
 E_rad = M; 
@@ -59,12 +60,12 @@ dMdt_rad_per_s = n;
 dEdt_rad_per_s = dMdt_rad_per_s/(1 - e*cos(E_rad));
 dpdt_m_per_s = -a*sin(E_rad)*dEdt_rad_per_s;
 dqdt_m_per_s = a*cos(E_rad)*dEdt_rad_per_s*sqrt(1 - e^2);
-ra_m = a*(1 + e);  % [m] apogee 
-rp_m = a*(1 - e);  % [m] perigee
-rEarth_m = 6378; % [m] Earth radius at equator
+ra_m = a*(1 + e);  % [km] apogee 
+rp_m = a*(1 - e);  % [km] perigee
+rEarth_m = 6378; % [km] Earth radius at equator
 Evals = 0:0.01:360.0; % [deg] values of the eccentric anomaly around orbit 
-pvals = a*(cosd(Evals)-e); % [m] orbit positions
-qvals = a*sqrt(1 - e^2)*sind(Evals); % [m] orbit positions
+pvals = a*(cosd(Evals)-e); % [km] orbit positions
+qvals = a*sqrt(1 - e^2)*sind(Evals); % [km] orbit positions
 figure('color','white','Renderer', 'painters', 'Position', [500 200 700 700])
 tiledlayout(2,1)
 
@@ -79,9 +80,9 @@ p1_m = p_m+dpdt_m_per_s*300;
 q1_m = q_m+dqdt_m_per_s*300;
 
 plot([p_m p1_m],[q_m q1_m],'r');
-theta = -atan2d(dqdt_m_per_s,dpdt_m_per_s);
-plot(p1_m+[0 -0.1*rEarth_m*cosd(theta+30)],q1_m+[0  0.1*rEarth_m*sind(theta+30)],'r');
-plot(p1_m+[0 -0.1*rEarth_m*cosd(theta-30)],q1_m+[0  0.1*rEarth_m*sind(theta-30)],'r');
+arrow_angle = -atan2d(dqdt_m_per_s,dpdt_m_per_s);
+plot(p1_m+[0 -0.1*rEarth_m*cosd(arrow_angle+30)],q1_m+[0  0.1*rEarth_m*sind(arrow_angle+30)],'r');
+plot(p1_m+[0 -0.1*rEarth_m*cosd(arrow_angle-30)],q1_m+[0  0.1*rEarth_m*sind(arrow_angle-30)],'r');
 
 % axes
 plot([-1.25*rp_m 1.25*rp_m],[0 0],'k');
@@ -98,7 +99,7 @@ axis tight
 axis off
 box on
 
-title({'Orbit Palne'});
+title({'Orbit Plane'});
 
 n_rad_per_s = sqrt(mu/a^3);  % [rad/s] mean motion
 n_deg_per_s = rad2deg(n_rad_per_s); % [deg/s] mean motion
@@ -150,9 +151,9 @@ r_ECI = inv(Rz_Omega)*inv(Rx_i)*inv(Rz_omega)*r_pq;
 
 
 Evals = 0:1:360.0; % [deg] values of the eccentric anomaly around orbit 
-Orbit_p = a*(cosd(Evals)-e); % [m] orbit positions
-Orbit_q = a*sqrt(1 - e^2)*sind(Evals); % [m] orbit positions
-deltaT_s = ((Evals-E_deg_epoch) - e*sind(Evals-E_deg_epoch))/n_deg_per_s; % [s] time since epoch along orbit
+Orbit_p = a*(cosd(Evals)-e); % [km] orbit positions
+Orbit_q = a*sqrt(1 - e^2)*sind(Evals); % [km] orbit positions
+deltaT_s = (deg2rad(Evals) - e*sind(Evals) - M_rad)/n_rad_per_s; % [s] time relative to epoch
 
 Orbit_ECI = zeros(numel(deltaT_s),3);
 Orbit_LLA = zeros(numel(deltaT_s),3);
@@ -173,8 +174,8 @@ Y= rEarth_m*Y;
 Z= rEarth_m * Z;
 surf(X,Y,Z, 'edgecolor','none')
 colormap(summer)
-xlabel('ECI x [m]');
-ylabel('ECI y [m]');
-zlabel('ECI z [m]');
+xlabel('ECI x [km]');
+ylabel('ECI y [km]');
+zlabel('ECI z [km]');
 title('Satellite Orbit in ECI Coordinates');
 grid on
